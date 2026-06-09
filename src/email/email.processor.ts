@@ -1,17 +1,17 @@
 import { Processor, WorkerHost } from '@nestjs/bullmq';
 import { Job } from 'bullmq';
-import { KafkaService } from './kafka.service';
+import { KafkaProcessor } from './kafka/kafka.processor';
 
 @Processor('emailQueue')
 export class EmailProcessor extends WorkerHost {
-  constructor(private readonly kafkaService: KafkaService) {
+  constructor(private readonly kafkaProcessor: KafkaProcessor) {
     super();
   }
   async process(job: Job<any>): Promise<any> {
     try {
       switch (job.name) {
         case 'sendEmail':
-          await this.kafkaService.publish('emails', job.data);
+          await this.kafkaProcessor.publish('emails', job.data);
           console.log('Sending email...');
           console.log(job.data);
 

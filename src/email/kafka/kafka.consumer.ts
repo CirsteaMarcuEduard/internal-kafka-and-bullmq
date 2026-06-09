@@ -1,16 +1,17 @@
 import { Injectable, OnModuleInit } from '@nestjs/common';
 import { Kafka } from 'kafkajs';
+import { DataMessage } from './types/data-message.types';
 
 @Injectable()
-export class EmailConsumer implements OnModuleInit {
+export class KafkaConsumer implements OnModuleInit {
   constructor() {}
 
-  private kafka = new Kafka({
+  private readonly kafka = new Kafka({
     clientId: 'email-consumer',
     brokers: ['localhost:9092'],
   });
 
-  private consumer = this.kafka.consumer({
+  private readonly consumer = this.kafka.consumer({
     groupId: 'email-group',
   });
 
@@ -21,17 +22,19 @@ export class EmailConsumer implements OnModuleInit {
       fromBeginning: true,
     });
 
-    console.log('EmailConsumer connected and subscribed to topic:emails');
+    console.log('KafkaConsumer connected and subscribed to topic:emails');
 
     await this.consumer.run({
-      eachMessage: async ({ topic, partition, message }) => {
+      eachMessage: ({ topic, partition, message }) => {
         if (message?.value) {
-          const emailData = JSON.parse(message?.value?.toString());
+          const value = message.value.toString();
+          const emailData = JSON.parse(value) as DataMessage;
           console.log('Email data:', emailData);
         }
         console.log(
           `Received message from topic:${topic} partition:${partition}`,
         );
+        return Promise.resolve();
       },
     });
   }

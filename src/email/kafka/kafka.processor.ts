@@ -1,20 +1,21 @@
 import { Injectable, OnModuleInit } from '@nestjs/common';
 import { Kafka } from 'kafkajs';
+import { DataMessage } from './types/data-message.types';
 
 @Injectable()
-export class KafkaService implements OnModuleInit {
-  private kafka: any = new Kafka({
+export class KafkaProcessor implements OnModuleInit {
+  private readonly kafka = new Kafka({
     clientId: 'email-api',
     brokers: ['localhost:9092'],
   });
 
-  private producer: any = this.kafka.producer();
+  private readonly producer = this.kafka.producer();
 
   async onModuleInit() {
     await this.producer.connect();
   }
 
-  async publish(topic: string, messages: any) {
+  async publish(topic: string, messages: DataMessage) {
     try {
       const result = await this.producer.send({
         topic,

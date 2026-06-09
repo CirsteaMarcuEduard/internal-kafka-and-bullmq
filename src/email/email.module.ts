@@ -5,8 +5,8 @@ import { BullModule } from '@nestjs/bullmq';
 import { EmailProcessor } from './email.processor';
 import { BullBoardModule } from '@bull-board/nestjs';
 import { BullMQAdapter } from '@bull-board/api/bullMQAdapter';
-import { KafkaService } from './kafka.service';
-import { EmailConsumer } from './email.consumer';
+import { KafkaConsumer } from './kafka/kafka.consumer';
+import { KafkaProcessor } from './kafka/kafka.processor';
 
 @Module({
   imports: [
@@ -19,6 +19,6 @@ import { EmailConsumer } from './email.consumer';
     }),
   ],
   controllers: [EmailController],
-  providers: [EmailService, EmailProcessor, KafkaService, EmailConsumer],
+  providers: [EmailService, EmailProcessor, KafkaProcessor, KafkaConsumer],
 })
 export class EmailModule {}
