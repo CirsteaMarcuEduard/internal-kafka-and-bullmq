@@ -1,6 +1,6 @@
-import { Controller, Post, Body } from '@nestjs/common';
+import { Body, Controller, Post } from '@nestjs/common';
+import type { EmailDto } from './dto/email';
 import { EmailService } from './email.service';
-import { EmailDto } from './dto/email';
 
 @Controller('email')
 export class EmailController {

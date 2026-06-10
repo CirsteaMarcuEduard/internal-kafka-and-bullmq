@@ -1,7 +1,7 @@
-import { Injectable } from '@nestjs/common';
-import { EmailDto } from './dto/email';
-import { Queue } from 'bullmq';
 import { InjectQueue } from '@nestjs/bullmq';
+import { Injectable } from '@nestjs/common';
+import { Queue } from 'bullmq';
+import type { EmailDto } from './dto/email';
 
 @Injectable()
 export class EmailService {

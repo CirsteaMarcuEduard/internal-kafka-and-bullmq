@@ -1,6 +1,6 @@
 import { Injectable, OnModuleInit } from '@nestjs/common';
 import { Kafka } from 'kafkajs';
-import { DataMessage } from './types/data-message.types';
+import type { DataMessage } from './types/data-message.types';
 
 @Injectable()
 export class KafkaProcessor implements OnModuleInit {
